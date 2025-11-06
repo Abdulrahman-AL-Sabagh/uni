@@ -1,0 +1,15 @@
+CREATE OR REPLACE PROCEDURE
+    CHECK_SAL_OF_ALL_EMPLOYEES IS
+begin
+    FOR c1 in (SELECT EMPLOYEE_ID FROM EMPLOYEES)
+        LOOP
+            CHECK_SAL(c1.EMPLOYEE_ID);
+        end LOOP;
+end;
+
+/
+begin
+    CHECK_SAL_OF_ALL_EMPLOYEES();
+
+end;
+/

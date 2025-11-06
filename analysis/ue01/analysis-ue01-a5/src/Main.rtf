@@ -1,0 +1,53 @@
+//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+void main() {
+    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
+    // to see how IntelliJ IDEA suggests fixing it.
+    IO.println(String.format("Hello and welcome!"));
+    var x = "";
+    x = IO.readln();
+
+    Set<String> l = new HashSet<>();
+    while (!x.equals("end")) {
+        l.add(x);
+        x = IO.readln();
+
+    }
+        l.stream().sorted(String::compareTo);
+
+        IO.println("Elemnte der Menge");
+        IO.println(l);
+        IO.println("===================================");
+        IO.println("Anzahl der Elemnte dieser Menge");
+        IO.println(l.size());
+        IO.println("===================================");
+        IO.println(createPowerSet(l.stream().toList()));
+        IO.println("===================================");
+        IO.println(createPowerSet(l.stream().toList()).size());
+    }
+
+
+    Set<Set<String>> createPowerSet(List<String> values) {
+
+        Set<Set<String>> sets = new HashSet<>();
+        if (values.isEmpty()) {
+            sets.add(new HashSet<>());
+            return sets;
+        }
+        List<String> list = new ArrayList<>(values);
+        String head = list.get(0);
+        var rest = new HashSet<>(list.subList(1, list.size()));
+        for (Set<String> set : createPowerSet(rest.stream().toList())) {
+            var newSet = new HashSet<String>();
+            newSet.add(head);
+            newSet.addAll(set);
+            sets.add(newSet);
+            sets.add(set);
+        }
+        return sets;
+
+
+    }
+
+
+
